@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10100f">
+  <meta name="description" content="JOTSOUND: reproductor retro para tu música local.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'none'">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JOTSOUND">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+  <title>JOTSOUND — reproductor local</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="JOTSOUND, inicio"><span class="brand-mark">J</span><span>JOTSOUND</span></a>
+      <div class="side-label">TU ESPACIO</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span> Inicio</button>
+        <button class="nav-item" data-view="search"><span class="nav-icon">⌕</span> Buscar</button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">▤</span> Tu biblioteca</button>
+      </nav>
+      <div class="side-label collection-label">TU COLECCIÓN <button class="tiny-add" id="sideImport" aria-label="Añadir música">＋</button></div>
+      <button class="collection-link" data-view="favorites"><span class="heart-tile">♥</span><span>Me gusta</span></button>
+      <div class="sidebar-spacer"></div>
+      <div class="privacy-note"><span class="privacy-dot"></span> MÚSICA LOCAL<br><span>Solo en este dispositivo.</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="history-buttons"><button aria-label="Atrás" id="goBack">‹</button><button aria-label="Adelante" id="goForward">›</button></div>
+        <div class="mobile-brand"><span class="brand-mark">J</span><span>JOTSOUND</span></div>
+        <div class="top-actions"><span class="offline-pill"><span></span> TODO LOCAL</span><button class="profile-button" aria-label="JOTSOUND">J</button></div>
+      </header>
+
+      <section class="content" id="content" aria-live="polite"></section>
+
+      <nav class="mobile-nav" aria-label="Navegación">
+        <button class="active" data-view="home"><span>⌂</span>Inicio</button>
+        <button data-view="search"><span>⌕</span>Buscar</button>
+        <button data-view="library"><span>▤</span>Biblioteca</button>
+      </nav>
+    </main>
+
+    <section class="player" aria-label="Reproductor">
+      <div class="now-playing" id="nowPlaying">
+        <div class="mini-art empty-art" id="miniArt"><span>J</span></div>
+        <div class="track-meta"><strong id="nowTitle">Elige tu primer tema</strong><span id="nowArtist">Tu biblioteca empieza aquí</span></div>
+        <button class="like-button" id="nowLike" aria-label="Añadir a Me gusta" disabled>♡</button>
+      </div>
+      <div class="playback">
+        <div class="player-controls">
+          <button class="subtle-control" id="shuffleButton" aria-label="Aleatorio" title="Aleatorio">⤨</button>
+          <button class="control-button" id="previousButton" aria-label="Anterior">|‹</button>
+          <button class="play-button" id="playButton" aria-label="Reproducir">▶</button>
+          <button class="control-button" id="nextButton" aria-label="Siguiente">›|</button>
+          <button class="subtle-control" id="repeatButton" aria-label="Repetir" title="Repetir">↻</button>
+        </div>
+        <div class="timeline"><span id="currentTime">0:00</span><input id="seekBar" type="range" min="0" max="1000" value="0" aria-label="Posición de reproducción"><span id="duration">0:00</span></div>
+      </div>
+      <div class="player-extras"><button aria-label="Cola de reproducción" title="Cola">☷</button><span class="volume-icon">◖</span><input id="volumeBar" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volumen"></div>
+    </section>
+  </div>
+
+  <input id="filePicker" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus" multiple hidden>
+  <audio id="audio" preload="metadata"></audio>
+  <script src="app.js" defer></script>
+</body>
+</html>
+
