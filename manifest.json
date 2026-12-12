@@ -1,0 +1,13 @@
+{
+  "name": "JOTSOUND — reproductor local",
+  "short_name": "JOTSOUND",
+  "description": "Reproductor retro para tu música local.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10100f",
+  "theme_color": "#10100f",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
+
